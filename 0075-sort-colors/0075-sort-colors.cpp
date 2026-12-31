@@ -1,15 +1,20 @@
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        int c0 = 0, c1 = 0, c2 = 0;
-        for (int x : nums) {
-            if (x == 0) c0++;
-            else if (x == 1) c1++;
-            else c2++;
+        int n=nums.size();
+        int temp;
+        for(int i=0;i<n-1;i++)
+        {
+            for(int j=0;j<n-i-1;j++)
+            {
+                if(nums[j]>nums[j+1])
+                {
+                    temp=nums[j];
+                    nums[j]=nums[j+1];
+                    nums[j+1]=temp;
+
+                }
+            }
         }
-        int idx = 0;
-        while (c0--) nums[idx++] = 0;
-        while (c1--) nums[idx++] = 1;
-        while (c2--) nums[idx++] = 2;
     }
 };
