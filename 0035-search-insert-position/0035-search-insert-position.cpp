@@ -1,15 +1,18 @@
 class Solution {
 public:
     int searchInsert(vector<int>& nums, int target) {
-       int res = nums.size(); // Default position if target is larger than all elements
-    
-    for (int i = 0; i < nums.size(); i++) {
-        if (nums[i] >= target) { // Covers both equal and greater cases
-            res = i;
-            break;
+                int left=0,right=nums.size()-1,mid=0;
+        while(left<=right)
+        {
+             mid=(left+right)/2;
+            if(nums[mid]==target)
+            return mid;
+            else if(nums[mid]<target)
+            left=mid+1;
+            else
+            right=mid-1;
         }
-    }
-    
-    return res;
+        return left;
+
     }
 };
